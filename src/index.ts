@@ -1,6 +1,8 @@
 import * as words from "./wordlist.ts";
 import * as filter from "./filters.ts";
 
+type StorageKey = "unpunk_helple_state"
+
 type State = {
     incorrectLetters: string,
     correctLetters: string,
@@ -16,24 +18,36 @@ const saveQuerySelector = (query: string): Element => {
     return (elem);
 };
 
-const getState = (key: string): State => {
+const getEmptyState = (): State => {
+    const emptyState = {
+        incorrectLetters: "",
+        correctLetters: "",
+        lettersAt: [],
+        lettersNotAt: []
+    };
+    return emptyState;
+};
+
+const getState = (key: StorageKey): State => {
     const storedState = localStorage.getItem(key);
 
     if (storedState === null) {
-        return {
-            incorrectLetters: "",
-            correctLetters: "",
-            lettersAt: [],
-            lettersNotAt: []
-        };
+        return getEmptyState();
     }
 
     return <State>JSON.parse(storedState);
 };
 
+const setState = (key: StorageKey, state: State): void => {
+    const str = JSON.stringify(state);
+
+    localStorage.setItem(key, str);
+}
+
 
 const main = (wordList: string[]): void => {
-    const STORAGE_KEY = "unpunk_helple_state";
+    const STORAGE_KEY: StorageKey = "unpunk_helple_state";
+
     const state = getState(STORAGE_KEY);
 
     const incorrectLettersInput = <HTMLInputElement>saveQuerySelector("#incorrectLetters");
@@ -50,8 +64,8 @@ const main = (wordList: string[]): void => {
 
     incorrectLettersInput.value = state.incorrectLetters;
     correctLettersInput.value = state.correctLetters;
-    lettersAtInput.forEach((inp, i) => inp.value = state.lettersAt[i]);
-    lettersNotAtInput.forEach((inp, i) => inp.value = state.lettersNotAt[i]);
+    lettersAtInput.forEach((inp, i) => inp.value = state.lettersAt[i] ?? "");
+    lettersNotAtInput.forEach((inp, i) => inp.value = state.lettersNotAt[i] ?? "");
 
 
     const allInputs = <HTMLInputElement[]>Array.from(
@@ -72,6 +86,7 @@ const main = (wordList: string[]): void => {
         allInputs.forEach((input) => (input.value = ""));
         words.textContent = wordList.join(" ");
         counter.textContent = wordList.length + "";
+        setState(STORAGE_KEY, getEmptyState());
     });
 
 
@@ -109,7 +124,6 @@ const main = (wordList: string[]): void => {
                 !includesIncorrectLetters(word) &&
                 hasCorrectLetterNotAtPosition(word)
         );
-        //debugger;
 
         words.textContent =
             filteredWordList.join(" ");
@@ -117,8 +131,7 @@ const main = (wordList: string[]): void => {
         counter.textContent =
             "" + filteredWordList.length;
 
-        const state = JSON.stringify({ correctLetters, incorrectLetters, lettersAt, lettersNotAt });
-        localStorage.setItem(STORAGE_KEY, state);
+        setState(STORAGE_KEY, { correctLetters, incorrectLetters, lettersAt, lettersNotAt });
     };
 
     allInputs.forEach((input) =>
