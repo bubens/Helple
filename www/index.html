@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Helple</title>
+  <meta name="description" content="Get Helple with your Wordle-style puzzle">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#121213">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Helple">
+  <meta property="og:description" content="Get Helple with your Wordle-style puzzle">
+  <meta property="og:url" content="https://www.unpunk.de/helple">
+  <meta property="og:site_name" content="Helple">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Helple">
+  <meta name="twitter:description" content="Get Helple with your Wordle-style puzzle">
+
+  <link rel="canonical" href="http://www.unpunk.de/helple">
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Libre+Franklin:ital,wght@0,100..900;1,100..900&family=Slabo+13px&display=swap"
+    rel="stylesheet" />
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #121213;
+      font-family: "Libre Franklin", Arial, Helvetica, sans-serif;
+      color: #d8d6d6;
+    }
+
+    #form,
+    #words,
+    h1 {
+      width: min(100% - 2rem, 42rem);
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    h1 {
+      position: relative;
+      margin-top: 1.25rem;
+      margin-bottom: 1.5rem;
+      color: #f4f4f4;
+      font-size: clamp(2rem, 8vw, 3rem);
+      font-weight: 900;
+      letter-spacing: 0.12em;
+      line-height: 1.1;
+      text-align: center;
+      text-transform: uppercase;
+      text-shadow: 0 2px 0 #3a3a3c;
+    }
+
+    h1::after {
+      content: "";
+      display: block;
+      width: 3.5rem;
+      height: 0.3rem;
+      margin: 0.65rem auto 0;
+      border-radius: 999px;
+      background: linear-gradient(90deg,
+          #538d4e 0 33%,
+          #b59f3b 33% 66%,
+          #3a3a3c 66% 100%);
+    }
+
+    .queries label {
+      width: 100%;
+      font-weight: lighter;
+      font-size: 16px;
+      font-family: "Slabo 13px", Georgia, "Times New Roman", Times, serif;
+    }
+
+    .queries {
+      margin-bottom: 1.25rem;
+    }
+
+    .queries input {
+      background: #3a3a3c;
+      border: 0;
+      border-radius: 4px;
+      color: #f4f4f4;
+      font-size: 20px;
+      font-weight: bold;
+      text-transform: uppercase;
+      text-align: center;
+    }
+
+    .queries input#incorrectLetters,
+    .queries input#correctLetters {
+      letter-spacing: 8px;
+    }
+
+    .queries input#correctLetters {
+      color: #8fc486;
+    }
+
+    .queries input:not(.letterAt):not(.letterNotAt) {
+      width: 100%;
+      min-height: 2.75rem;
+      font-size: 1rem;
+    }
+
+    .queries:has(.letterAt),
+    .queries:has(.letterNotAt) {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 0.5rem;
+    }
+
+    .queries input.letterAt:not(:placeholder-shown) {
+      background-color: #538d4e;
+    }
+
+    .queries input.letterNotAt:not(:placeholder-shown) {
+      background-color: #b59f3b;
+    }
+
+    .queries:has(.letterAt) label,
+    .queries:has(.letterNotAt) label {
+      grid-column: 1 / -1;
+    }
+
+    .queries:has(.letterAt) br,
+    .queries:has(.letterNotAt) br {
+      display: none;
+    }
+
+    .letterAt,
+    .letterNotAt {
+      width: 100%;
+      min-width: 0;
+      min-height: 2.75rem;
+      font-size: 1rem;
+      text-align: center;
+    }
+
+    div#stats {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 1rem;
+      margin-top: 24px;
+      font-family: "Slabo 13px", Georgia, "Times New Roman", Times, serif;
+    }
+
+    div#stats div,
+    div#stats a {
+      font-size: 12px;
+    }
+
+    div#stats a {
+      display: inline-block;
+      padding: 6px 12px;
+      border: 1px solid #538d4e;
+      border-radius: 4px;
+      background: #3a3a3c;
+      color: #76f7df;
+      text-decoration: none;
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    div#stats a:hover,
+    div#stats a:focus-visible {
+      border-color: #76f7df;
+      background: #454548;
+      text-decoration: none;
+    }
+
+    div#words {
+      font-size: 12px;
+      margin: 14px auto 0;
+      text-align: justify;
+      border: 3px #3a3a3c solid;
+      border-radius: 4px;
+      padding: 8px;
+      word-spacing: 4px;
+      text-transform: uppercase;
+    }
+  </style>
+</head>
+
+<body>
+  <h1>HELPLE</h1>
+  <div id="form">
+    <div class="queries">
+      <label for="incorrectLetters">Incorrect letters: </label><br />
+      <input placeholder=" " type="text" id="incorrectLetters" />
+    </div>
+    <div class="queries">
+      <label for="correctLetters">Correct letters: </label><br />
+      <input placeholder=" " type="text" id="correctLetters" />
+    </div>
+    <div class="queries">
+      <label for="letterAt_0">Correct letter at correct position:</label><br />
+      <input placeholder=" " size="1" type="text" class="letterAt" id="letterAt_0" maxlength="1" />
+      <input placeholder=" " size="1" type="text" class="letterAt" id="letterAt_1" maxlength="1" />
+      <input placeholder=" " size="1" type="text" class="letterAt" id="letterAt_2" maxlength="1" />
+      <input placeholder=" " size="1" type="text" class="letterAt" id="letterAt_3" maxlength="1" />
+      <input placeholder=" " size="1" type="text" class="letterAt" id="letterAt_4" maxlength="1" />
+    </div>
+    <div class="queries">
+      <label for="letterNotAt_0">Correct letter at incorrect position:</label><br />
+      <input placeholder=" " size="1" type="text" class="letterNotAt" id="letterNotAt_0" />
+      <input placeholder=" " size="1" type="text" class="letterNotAt" id="letterNotAt_1" />
+      <input placeholder=" " size="1" type="text" class="letterNotAt" id="letterNotAt_2" />
+      <input placeholder=" " size="1" type="text" class="letterNotAt" id="letterNotAt_3" />
+      <input placeholder=" " size="1" type="text" class="letterNotAt" id="letterNotAt_4" />
+    </div>
+    <div id="stats">
+      <div id="counter"><span>-1</span> words</div>
+      <a href="javascript:void(0)" id="reset">Reset</a>
+    </div>
+  </div>
+
+  <div id="words"></div>
+  <script src="app.js"></script>
+</body>
+
+</html>
